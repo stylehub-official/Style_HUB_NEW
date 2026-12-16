@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StyleHub – Online Fashion Shopping for Men, Women & Kids</title>
+<meta name="description" content="StyleHub – demo online fashion store. Shop men, women and kids clothing with big discounts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#e11d74;--pink-2:#ff3e8a;--pink-soft:#fff0f6;--orange:#f97316;--green:#03a685;
+  --text:#282c3f;--muted:#7e818c;--line:#eaeaec;--bg:#ffffff;--soft:#f5f5f6;
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--bg);font-size:14px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Top strip */
+.strip{background:linear-gradient(90deg,#e11d74,#f97316);color:#fff;text-align:center;font-size:12.5px;font-weight:500;padding:7px 10px;letter-spacing:.3px}
+.strip b{background:#fff;color:var(--pink);padding:1px 8px;border-radius:4px;margin:0 4px}
+
+/* Header */
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.hbar{display:flex;align-items:center;gap:28px;height:76px}
+.logo{font-size:26px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:6px}
+.logo i{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px}
+.logo span{color:var(--pink)}
+.nav{display:flex;height:100%}
+.nav a{display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;border-bottom:4px solid transparent;height:100%}
+.nav a:hover,.nav a.on{border-bottom-color:var(--pink)}
+.nav a[data-nav="Men"]:hover{border-color:#ee5f73}.nav a[data-nav="Women"]:hover{border-color:#fb56c1}
+.nav a[data-nav="Kids"]:hover{border-color:#f26a10}.nav a[data-nav="Accessories"]:hover{border-color:#0db7af}
+.search{flex:1;max-width:520px;margin-left:auto;position:relative}
+.search input{width:100%;background:var(--soft);border:1px solid var(--soft);border-radius:6px;padding:11px 14px 11px 44px;font:inherit;color:var(--text);outline:none}
+.search input:focus{background:#fff;border-color:var(--line)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;color:var(--muted)}
+.hicons{display:flex;gap:20px}
+.hicon{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;position:relative}
+.hicon svg{width:22px;height:22px}
+.cnt{position:absolute;top:-6px;right:-4px;background:var(--pink);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.cnt[data-n="0"]{display:none}
+
+/* Hero slider */
+.slider{position:relative;margin:20px 0 10px;border-radius:14px;overflow:hidden;height:380px}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;opacity:0;transition:opacity .6s}
+.slide.on{opacity:1;z-index:1}
+.slide .txt{display:flex;flex-direction:column;justify-content:center;padding:40px 56px;color:#fff}
+.slide .txt small{font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+.slide .txt h2{font-size:52px;line-height:1;margin:10px 0;font-weight:800}
+.slide .txt p{font-size:18px;margin:0 0 22px;opacity:.95}
+.slide .txt .btn{align-self:flex-start;background:#fff;color:var(--text)}
+.slide .ph{background-size:cover;background-position:center}
+.dots{position:absolute;bottom:14px;left:56px;z-index:2;display:flex;gap:8px}
+.dots button{width:9px;height:9px;border-radius:5px;background:rgba(255,255,255,.5);transition:width .3s}
+.dots button.on{width:26px;background:#fff}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;border-radius:6px;padding:12px 26px;font-weight:700;font-size:13.5px;letter-spacing:.4px;text-transform:uppercase;transition:filter .2s}
+.btn:hover{filter:brightness(1.07)}
+.btn.out{background:#fff;color:var(--text);border:1px solid #d4d5d9}
+.btn.out:hover{border-color:var(--text)}
+.btn.block{width:100%}
+
+/* Offer cards */
+.offers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 10px}
+.offer{border-radius:12px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.offer b{font-size:22px;font-weight:800}
+.offer span{font-size:12.5px;opacity:.95}
+
+/* Section title */
+.stitle{font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin:44px 0 22px;display:flex;align-items:center;gap:14px}
+.stitle::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* Category circles */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.cat{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cat .ring{width:100%;aspect-ratio:1;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--pink),var(--orange));transition:transform .25s}
+.cat:hover .ring{transform:scale(1.04)}
+.cat .ring div{width:100%;height:100%;border-radius:50%;background-size:cover;background-position:center top;border:4px solid #fff}
+.cat b{font-size:13.5px}.cat small{display:block;color:var(--pink);font-weight:700;font-size:12px}
+
+/* Shop layout */
+.shop{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start}
+.filters{position:sticky;top:96px;border-right:1px solid var(--line);padding-right:20px}
+.fhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.fhead b{font-size:15px;letter-spacing:.5px}
+.fhead button{color:var(--pink);font-weight:700;font-size:12.5px;text-transform:uppercase}
+.fgroup{padding:16px 0;border-bottom:1px solid var(--line)}
+.fgroup h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.fgroup label{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13.5px;cursor:pointer}
+.fgroup input{accent-color:var(--pink);width:16px;height:16px}
+.fgroup small{color:var(--muted);font-size:12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.topbar h3{margin:0;font-size:16px}.topbar h3 span{color:var(--muted);font-weight:400}
+.topbar select{font:inherit;border:1px solid var(--line);border-radius:4px;padding:9px 12px;background:#fff;color:var(--text);outline:none}
+.mfilter{display:none}
+
+/* Product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 18px}
+.card{position:relative;cursor:pointer;transition:box-shadow .25s;border-radius:6px;overflow:hidden;background:#fff}
+.card:hover{box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.img{position:relative;aspect-ratio:3/4;background:var(--soft);overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .img img{transform:scale(1.05)}
+.img .fb{position:absolute;inset:0;display:none;place-items:center;font-size:64px}
+.img.noimg img{display:none}.img.noimg .fb{display:grid}
+.tag{position:absolute;left:0;top:12px;background:var(--pink);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.5px;padding:3px 9px;border-radius:0 3px 3px 0;text-transform:uppercase}
+.tag.new{background:var(--text)}
+.wl{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.wl svg{width:17px;height:17px}
+.wl.on{color:var(--pink)}.wl.on svg{fill:currentColor}
+.cinfo{padding:10px 12px 14px}
+.brand{font-weight:700;font-size:15px}
+.pname{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:1px 0 6px}
+.pr{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:13.5px}
+.pr b{font-size:14.5px}.pr s{color:var(--muted);font-size:12px}.pr em{color:var(--orange);font-style:normal;font-weight:600;font-size:12px}
+.hover{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:10px 12px 14px;transform:translateY(100%);transition:transform .25s}
+.card:hover .hover{transform:none}
+.hover .btn{width:100%;padding:10px}
+.hover small{display:block;color:var(--muted);margin-top:6px;font-size:12px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
+
+/* Trust + footer */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:56px 0 0;background:var(--pink-soft);border-radius:14px;padding:24px}
+.trust div{display:flex;gap:12px;align-items:center}
+.trust svg{width:34px;height:34px;color:var(--pink);flex:none}
+.trust b{display:block;font-size:14px}.trust small{color:var(--muted)}
+footer{background:#fafbfc;margin-top:56px;border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px 20px 24px}
+.fgrid h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:0 0 14px}
+.fgrid a{display:block;color:var(--muted);padding:3px 0;font-size:13.5px}
+.fgrid a:hover{color:var(--text)}
+.fgrid p{color:var(--muted);font-size:13px;margin:0 0 10px}
+.fbot{border-top:1px solid var(--line);padding:16px 20px;display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;flex-wrap:wrap;gap:10px}
+
+/* Overlay / drawer / modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:41;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s}
+.drawer.show{transform:none}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{flex:1;margin:0;font-size:16px;text-transform:uppercase;letter-spacing:1px}
+.x{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.x:hover{background:var(--soft)}.x svg{width:20px}
+.db{flex:1;overflow-y:auto;padding:10px 20px;background:#fff}
+.df{border-top:1px solid var(--line);padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;box-shadow:0 -4px 12px rgba(0,0,0,.04)}
+.line{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .th{width:84px;height:110px;border-radius:4px;overflow:hidden;background:var(--soft);flex:none}
+.line .th img{width:100%;height:100%;object-fit:cover}
+.line .n{flex:1;display:flex;flex-direction:column;gap:2px}
+.line .n small{color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;margin-top:6px;align-self:flex-start}
+.qty button{width:30px;height:28px;font-weight:700}
+.qty span{min-width:24px;text-align:center;font-weight:600}
+.rm{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;align-self:flex-start;margin-top:6px}
+.rm:hover{color:var(--pink)}
+.ship{background:#eafaf5;color:#0b6e58;border-radius:6px;padding:10px 12px;font-size:12.5px;font-weight:500}
+.bar{height:5px;background:#cdeee4;border-radius:3px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.row{display:flex;justify-content:space-between;color:var(--muted)}
+.row.save{color:var(--green);font-weight:600}
+.row.tot{color:var(--text);font-weight:700;font-size:15px;padding-top:6px;border-top:1px dashed var(--line)}
+.dempty{text-align:center;padding:60px 10px}
+.dempty .big{font-size:56px}
+.dempty p{color:var(--muted)}
+.form{display:grid;gap:12px;padding:10px 0}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.form input,.form textarea{font:inherit;font-size:14px;text-transform:none;letter-spacing:0;color:var(--text);border:1px solid #d4d5d9;border-radius:4px;padding:11px 12px;outline:none;width:100%}
+.form input:focus,.form textarea:focus{border-color:var(--pink)}
+.pay{display:flex;align-items:center;gap:10px;border:1px solid var(--pink);background:var(--pink-soft);border-radius:6px;padding:12px;font-weight:600;font-size:13.5px}
+.pay input{accent-color:var(--pink)}
+.err{color:#d32f2f;font-size:13px;min-height:1.1em;font-weight:500}
+.done{text-align:center;padding:40px 10px}
+.done .tick{width:76px;height:76px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 16px;font-size:38px}
+.done h2{margin:0 0 6px}.done p{color:var(--muted)}
+
+.modal{position:fixed;z-index:41;left:50%;top:50%;width:min(880px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#fff;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;transform:translate(-50%,-47%);opacity:0;pointer-events:none;transition:all .25s}
+.modal.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal .mimg{background:var(--soft);min-height:440px;position:relative}
+.modal .mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal .mimg .fb{position:absolute;inset:0;display:none;place-items:center;font-size:110px}
+.modal .mimg.noimg .fb{display:grid}.modal .mimg.noimg img{display:none}
+.modal .mi{padding:26px;display:flex;flex-direction:column;gap:8px;position:relative}
+.modal .mi .x{position:absolute;right:12px;top:12px}
+.modal h3{margin:0;font-size:22px}
+.modal .pname{font-size:16px;white-space:normal}
+.modal .pr b{font-size:22px}.modal .pr s{font-size:15px}.modal .pr em{font-size:15px}
+.tax{color:var(--green);font-size:12.5px;font-weight:600}
+.ml{font-size:13px;font-weight:700;text-transform:uppercase;margin-top:10px;letter-spacing:.4px}
+.sizes{display:flex;gap:10px;flex-wrap:wrap}
+.size{min-width:50px;height:50px;padding:0 10px;border:1px solid #bfc0c6;border-radius:25px;font-weight:600;background:#fff}
+.size:hover{border-color:var(--pink)}
+.size.on{border-color:var(--pink);color:var(--pink);background:var(--pink-soft)}
+.mbtns{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:8px}
+.desc{color:var(--muted);font-size:13.5px;line-height:1.6;margin:6px 0 0}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:#fff;padding:12px 22px;border-radius:6px;font-weight:500;z-index:60;opacity:0;pointer-events:none;transition:all .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .nav{display:none}
+  .shop{grid-template-columns:1fr}
+  .filters{display:none;position:static;border:0;padding:0}
+  .filters.open{display:block;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:16px}
+  .mfilter{display:inline-flex}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .offers,.trust{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .hbar{flex-wrap:wrap;height:auto;padding:10px 0;gap:12px}
+  .search{order:3;max-width:none;flex-basis:100%}
+  .hicons{margin-left:auto;gap:16px}
+  .slider{height:auto;aspect-ratio:auto}
+  .slide{position:relative;grid-template-columns:1fr;display:none}
+  .slide.on{display:grid}
+  .slide .ph{height:200px;order:-1}
+  .slide .txt{padding:22px}
+  .slide .txt h2{font-size:34px}
+  .dots{left:22px;bottom:auto;top:176px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px 10px}
+  .hover{display:none}
+  .modal{grid-template-columns:1fr}
+  .modal .mimg{min-height:320px}
+  .form .two{grid-template-columns:1fr}
+  .stitle{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div class="strip">Flat ₹200 OFF on your first order · Use code <b>STYLE200</b> · Free delivery above ₹799</div>
+
+<header>
+  <div class="wrap hbar">
+    <a href="#" class="logo"><i>S</i>Style<span>Hub</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#shop" data-nav="Men">Men</a>
+      <a href="#shop" data-nav="Women">Women</a>
+      <a href="#shop" data-nav="Kids">Kids</a>
+      <a href="#shop" data-nav="Accessories">Accessories</a>
+    </nav>
+    <label class="search"><span class="sr">Search</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search for products, brands and more">
+    </label>
+    <div class="hicons">
+      <button class="hicon" id="wishBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>Wishlist<span class="cnt" id="wcnt" data-n="0"></span></button>
+      <button class="hicon" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 13H6.2L5 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Bag<span class="cnt" id="cnt" data-n="0"></span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="slider" id="slider" aria-label="Offers"></section>
+
+  <section class="offers">
+    <div class="offer" style="background:linear-gradient(135deg,#e11d74,#ff6aa7)"><b>MIN 40% OFF</b><span>On men's denim & jackets</span></div>
+    <div class="offer" style="background:linear-gradient(135deg,#f97316,#fbbf24)"><b>UNDER ₹999</b><span>Ethnic & casual womenswear</span></div>
+    <div class="offer" style="background:linear-gradient(135deg,#0d9488,#2dd4bf)"><b>KIDS STORE</b><span>Up to 35% off on kids wear</span></div>
+    <div class="offer" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)"><b>₹200 OFF</b><span>First order · code STYLE200</span></div>
+  </section>
+
+  <h2 class="stitle">Shop by category</h2>
+  <section class="cats" id="cats"></section>
+
+  <h2 class="stitle" id="shop">Trending now</h2>
+  <section class="shop">
+    <aside class="filters" id="filters">
+      <div class="fhead"><b>FILTERS</b><button id="clearF">Clear all</button></div>
+      <div class="fgroup"><h4>Categories</h4><div id="fcat"></div></div>
+      <div class="fgroup"><h4>Price</h4>
+        <label><input type="radio" name="price" value="0" checked> All prices</label>
+        <label><input type="radio" name="price" value="1"> Under ₹500</label>
+        <label><input type="radio" name="price" value="2"> ₹500 – ₹1,000</label>
+        <label><input type="radio" name="price" value="3"> ₹1,000 – ₹2,000</label>
+        <label><input type="radio" name="price" value="4"> Above ₹2,000</label>
+      </div>
+      <div class="fgroup"><h4>Discount range</h4>
+        <label><input type="radio" name="disc" value="0" checked> All</label>
+        <label><input type="radio" name="disc" value="20"> 20% and above</label>
+        <label><input type="radio" name="disc" value="30"> 30% and above</label>
+        <label><input type="radio" name="disc" value="40"> 40% and above</label>
+      </div>
+    </aside>
+    <div>
+      <div class="topbar">
+        <h3 id="rtitle">All Products <span id="rcount"></span></h3>
+        <div style="display:flex;gap:8px">
+          <button class="btn out mfilter" id="ftoggle" style="padding:9px 14px">Filters</button>
+          <select id="sort" aria-label="Sort">
+            <option value="">Sort by: Recommended</option>
+            <option value="new">What's New</option>
+            <option value="disc">Better Discount</option>
+            <option value="lo">Price: Low to High</option>
+            <option value="hi">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><div><b>100% Original</b><small>Quality checked products</small></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><div><b>14 Day Returns</b><small>Easy, no-questions returns</small></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><div><b>Free Delivery</b><small>On orders above ₹799</small></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><b>Cash on Delivery</b><small>Pay at your doorstep</small></div></div>
+  </section>
+</main>
+
+<footer id="about">
+  <div class="wrap fgrid">
+    <div><h4>Online Shopping</h4><a href="#shop" data-nav="Men">Men</a><a href="#shop" data-nav="Women">Women</a><a href="#shop" data-nav="Kids">Kids</a><a href="#shop" data-nav="Accessories">Accessories</a></div>
+    <div><h4>Customer Policies</h4><a href="#about">Contact Us</a><a href="#about">FAQ</a><a href="#about">Shipping</a><a href="#about">Returns</a></div>
+    <div><h4>About StyleHub</h4><p>StyleHub is a demo online fashion store built with HTML, CSS and JavaScript as an Internet & Web Technology project.</p><p>Features: search, filters, sorting, sizes, wishlist, bag and checkout with validation.</p></div>
+    <div><h4>Keep in touch</h4><p>Get the latest offers in your inbox.</p>
+      <form id="nl" style="display:flex;gap:6px" novalidate><input id="nle" type="email" placeholder="Your email" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:inherit"><button class="btn" style="padding:9px 14px">Go</button></form></div>
+  </div>
+  <div class="wrap fbot"><span>© 2026 StyleHub. All rights reserved.</span><span>Demo project · No real orders or payments</span></div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product details"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== Images (Unsplash). Replace any URL with your own photo, e.g. "images/tee.jpg" ===== */
+const U=(id,w)=>"https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&w="+(w||600)+"&q=75";
+
+const CLOTH=["S","M","L","XL","XXL"],KIDS=["2-3Y","4-5Y","6-7Y","8-9Y"],SHOE=["UK6","UK7","UK8","UK9","UK10"],JEANS=["28","30","32","34","36"],ONE=["Onesize"];
+const PRODUCTS=[
+ {id:1,b:"Urban Thread",n:"Men Pure Cotton Crew Neck T-shirt",c:"Men",p:449,m:899,img:U("1521572163474-6864f9cf17ab"),e:"👕",s:CLOTH,t:"Bestseller",d:"Soft 180 GSM combed cotton, regular fit, ribbed crew neck. Machine wash."},
+ {id:2,b:"Denimwala",n:"Men Slim Fit Stretchable Jeans",c:"Men",p:1199,m:2399,img:U("1542272604-787c3835535d"),e:"👖",s:JEANS,t:"",d:"Mid-rise slim fit jeans in stretch denim with 5 pockets and zip fly."},
+ {id:3,b:"Northway",n:"Men Solid Biker Jacket",c:"Men",p:2499,m:4999,img:U("1551028719-00167b16eac5"),e:"🧥",s:CLOTH,t:"New",d:"Classic biker jacket with asymmetric zip, notched lapel and quilted lining."},
+ {id:4,b:"Urban Thread",n:"Men Printed Casual Shirt",c:"Men",p:799,m:1499,img:U("1596755094514-f87e34085b2c"),e:"👔",s:CLOTH,t:"",d:"Relaxed fit casual shirt in breathable cotton with spread collar."},
+ {id:5,b:"Aura",n:"Women Floral A-Line Midi Dress",c:"Women",p:1299,m:2599,img:U("1595777457583-95e059d581b8"),e:"👗",s:CLOTH,t:"Bestseller",d:"Flowy A-line midi dress with V-neck, short sleeves and all-over floral print."},
+ {id:6,b:"Desi Loom",n:"Women Printed Straight Kurta",c:"Women",p:699,m:1399,img:U("1610030469983-98e550d6193c"),e:"👚",s:CLOTH,t:"",d:"Straight cotton kurta with mandarin collar and 3/4th sleeves. Ideal for daily wear."},
+ {id:7,b:"Aura",n:"Women Cable Knit Pullover",c:"Women",p:1099,m:1999,img:U("1434389677669-e08b4cac3105"),e:"🧶",s:CLOTH,t:"New",d:"Cosy cable knit sweater with round neck and ribbed hem in an acrylic-wool blend."},
+ {id:8,b:"Aura",n:"Women Solid Fit & Flare Dress",c:"Women",p:999,m:1799,img:U("1572804013309-59a88b7e92f1"),e:"👗",s:CLOTH,t:"",d:"Elegant fit & flare dress with fitted bodice and a gentle flare."},
+ {id:9,b:"Kiddo",n:"Kids Fleece Hooded Sweatshirt",c:"Kids",p:649,m:999,img:U("1556821840-3a63f95609a7"),e:"🧒",s:KIDS,t:"",d:"Warm brushed fleece hoodie with kangaroo pocket and ribbed cuffs."},
+ {id:10,b:"Kiddo",n:"Kids Cotton Casual Set",c:"Kids",p:549,m:899,img:U("1503944583220-79d8926ad5e2"),e:"👶",s:KIDS,t:"New",d:"Comfortable cotton set for everyday play. Soft on skin, easy to wash."},
+ {id:11,b:"Stride",n:"Unisex White Casual Sneakers",c:"Accessories",p:1499,m:2999,img:U("1525966222134-fcfa99b8ae77"),e:"👟",s:SHOE,t:"Bestseller",d:"Low-top canvas sneakers with cushioned footbed and durable rubber sole."},
+ {id:12,b:"Stride",n:"Unisex Solid Baseball Cap",c:"Accessories",p:299,m:599,img:U("1588850561407-ed78c282e89b"),e:"🧢",s:ONE,t:"",d:"Six-panel cotton twill cap with curved brim and adjustable strap."}
+];
+const CATS=["Men","Women","Kids","Accessories"];
+const CAT_CIRCLES=[
+ {n:"T-Shirts",c:"Men",o:"Min 50% off",img:U("1521572163474-6864f9cf17ab",300),q:"t-shirt"},
+ {n:"Jeans",c:"Men",o:"Min 40% off",img:U("1542272604-787c3835535d",300),q:"jeans"},
+ {n:"Dresses",c:"Women",o:"Min 45% off",img:U("1595777457583-95e059d581b8",300),q:"dress"},
+ {n:"Kurtas",c:"Women",o:"Under ₹999",img:U("1610030469983-98e550d6193c",300),q:"kurta"},
+ {n:"Kids Wear",c:"Kids",o:"Up to 35% off",img:U("1503944583220-79d8926ad5e2",300),q:""},
+ {n:"Footwear",c:"Accessories",o:"Min 50% off",img:U("1525966222134-fcfa99b8ae77",300),q:"sneakers"}
+];
+const SLIDES=[
+ {bg:"linear-gradient(135deg,#e11d74,#f97316)",k:"End of Season Sale",h:"50–80% OFF",p:"On top fashion styles for men & women",img:U("1483985988355-763728e1935b",900),cat:""},
+ {bg:"linear-gradient(135deg,#1e3a8a,#7c3aed)",k:"Men's Edit",h:"MIN 40% OFF",p:"Jackets, jeans & everyday tees",img:U("1617137968427-85924c800a22",900),cat:"Men"},
+ {bg:"linear-gradient(135deg,#be185d,#f472b6)",k:"Women's Collection",h:"UNDER ₹1,299",p:"Dresses, kurtas & winterwear",img:U("1515886657613-9f3515b0c78f",900),cat:"Women"}
+];
+const FREE_SHIP=799,SHIP_FEE=79;
+
+/* ===== State & helpers ===== */
+let cats=new Set(),price="0",disc=0,cart={},wish=[],sel=null,slide=0,timer,onlyWish=false;
+const $=id=>document.getElementById(id);
+const rs=n=>"₹"+n.toLocaleString("en-IN");
+const off=p=>Math.round((1-p.p/p.m)*100);
+const find=id=>PRODUCTS.find(p=>p.id==id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+cart=load("sh2-cart",{});wish=load("sh2-wish",[]);
+for(const k in cart)if(!find(k.split("|")[0]))delete cart[k];
+const save=()=>{store("sh2-cart",cart);store("sh2-wish",wish)};
+let tt;function toast(m){$("toast").textContent=m;$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),2200)}
+const imgTag=(p,cls)=>'<img src="'+p.img+'" alt="'+esc(p.n)+'" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\')"><span class="fb">'+p.e+'</span>';
+const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+const xIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+/* ===== Slider ===== */
+function renderSlider(){
+  $("slider").innerHTML=SLIDES.map((s,i)=>'<div class="slide'+(i===slide?' on':'')+'" style="background:'+s.bg+'"><div class="txt"><small>'+s.k+'</small><h2>'+s.h+'</h2><p>'+s.p+'</p><button class="btn" data-shopcat="'+s.cat+'">Shop now</button></div><div class="ph" style="background-image:url(\''+s.img+'\')"></div></div>').join("")+
+   '<div class="dots">'+SLIDES.map((_,i)=>'<button class="'+(i===slide?'on':'')+'" data-slide="'+i+'" aria-label="Slide '+(i+1)+'"></button>').join("")+'</div>';
+}
+function go(i){slide=(i+SLIDES.length)%SLIDES.length;document.querySelectorAll(".slide").forEach((el,j)=>el.classList.toggle("on",j===slide));document.querySelectorAll(".dots button").forEach((el,j)=>el.classList.toggle("on",j===slide))}
+function auto(){clearInterval(timer);timer=setInterval(()=>go(slide+1),4500)}
+
+/* ===== Categories & filters ===== */
+$("cats").innerHTML=CAT_CIRCLES.map((c,i)=>'<button class="cat" data-circle="'+i+'"><div class="ring"><div style="background-image:url(\''+c.img+'\')"></div></div><div><b>'+c.n+'</b><small>'+c.o+'</small></div></button>').join("");
+function renderCatFilter(){$("fcat").innerHTML=CATS.map(c=>{const n=PRODUCTS.filter(p=>p.c===c).length;return '<label><input type="checkbox" data-fc="'+c+'"'+(cats.has(c)?' checked':'')+'> '+c+' <small>('+n+')</small></label>'}).join("")}
+function inPrice(p){return price==="0"||(price==="1"&&p.p<500)||(price==="2"&&p.p>=500&&p.p<=1000)||(price==="3"&&p.p>1000&&p.p<=2000)||(price==="4"&&p.p>2000)}
+function setCat(c){cats=new Set(c?[c]:[]);onlyWish=false;renderCatFilter();grid();document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.nav===c))}
+
+/* ===== Grid ===== */
+function grid(){
+  const q=$("q").value.trim().toLowerCase(),s=$("sort").value;
+  let list=PRODUCTS.filter(p=>(!cats.size||cats.has(p.c))&&inPrice(p)&&off(p)>=disc&&(p.b+" "+p.n+" "+p.c).toLowerCase().includes(q)&&(!onlyWish||wish.includes(p.id)));
+  if(s==="lo")list.sort((a,b)=>a.p-b.p);
+  if(s==="hi")list.sort((a,b)=>b.p-a.p);
+  if(s==="disc")list.sort((a,b)=>off(b)-off(a));
+  if(s==="new")list.sort((a,b)=>(b.t==="New")-(a.t==="New"));
+  $("rtitle").firstChild.textContent=onlyWish?"My Wishlist ":(cats.size===1?[...cats][0]+" ":"All Products ");
+  $("rcount").textContent="- "+list.length+" item"+(list.length===1?"":"s");
+  $("grid").innerHTML=list.length?list.map(p=>{const w=wish.includes(p.id);
+    return '<article class="card" data-view="'+p.id+'"><div class="img">'+imgTag(p)+(p.t?'<span class="tag'+(p.t==="New"?' new':'')+'">'+p.t+'</span>':'')+
+    '<button class="wl'+(w?' on':'')+'" data-wish="'+p.id+'" aria-label="Wishlist">'+heart+'</button></div>'+
+    '<div class="cinfo"><div class="brand">'+esc(p.b)+'</div><div class="pname">'+esc(p.n)+'</div><div class="pr"><b>'+rs(p.p)+'</b><s>'+rs(p.m)+'</s><em>('+off(p)+'% OFF)</em></div></div>'+
+    '<div class="hover"><button class="btn" data-view="'+p.id+'">Add to bag</button><small>Sizes: '+p.s.join(", ")+'</small></div></article>'}).join("")
+   :'<div class="empty"><div style="font-size:48px">🔍</div><p>'+(onlyWish?'Your wishlist is empty.':'No products found. Try changing filters.')+'</p></div>';
+}
+function counts(){let n=0;for(const k in cart)n+=cart[k];$("cnt").textContent=n;$("cnt").dataset.n=n;$("wcnt").textContent=wish.length;$("wcnt").dataset.n=wish.length}
+const sub=()=>Object.keys(cart).reduce((t,k)=>t+find(k.split("|")[0]).p*cart[k],0);
+const mrp=()=>Object.keys(cart).reduce((t,k)=>t+find(k.split("|")[0]).m*cart[k],0);
+const shipFee=st=>st===0||st>=FREE_SHIP?0:SHIP_FEE;
+
+/* ===== Layers ===== */
+function openL(el){$("ov").classList.add("show");el.classList.add("show");document.body.style.overflow="hidden"}
+function closeAll(){$("drawer").classList.remove("show");$("modal").classList.remove("show");$("ov").classList.remove("show");document.body.style.overflow=""}
+
+/* ===== Product modal ===== */
+function view(id){const p=find(id);sel={id:p.id,size:p.s.length===1?p.s[0]:null};renderModal();$("drawer").classList.remove("show");openL($("modal"))}
+function renderModal(){const p=find(sel.id),w=wish.includes(p.id);
+  $("modal").innerHTML='<div class="mimg">'+imgTag(p)+'</div><div class="mi"><button class="x" data-close="1" aria-label="Close">'+xIcon+'</button>'+
+  '<h3>'+esc(p.b)+'</h3><div class="pname">'+esc(p.n)+'</div><hr style="border:0;border-top:1px solid var(--line);width:100%;margin:6px 0">'+
+  '<div class="pr"><b>'+rs(p.p)+'</b><s>MRP '+rs(p.m)+'</s><em>('+off(p)+'% OFF)</em></div><div class="tax">inclusive of all taxes</div>'+
+  '<div class="ml">Select size</div><div class="sizes">'+p.s.map(s=>'<button class="size'+(sel.size===s?' on':'')+'" data-size="'+s+'">'+s+'</button>').join("")+'</div>'+
+  '<div class="err" id="merr"></div>'+
+  '<div class="mbtns"><button class="btn" data-addsel="1">👜 Add to bag</button><button class="btn out" data-wish="'+p.id+'">'+(w?'♥ Wishlisted':'♡ Wishlist')+'</button></div>'+
+  '<div class="ml">Product details</div><p class="desc">'+esc(p.d)+'</p>'+
+  '<p class="desc">✔ Pay on delivery available<br>✔ Easy 14 days return & exchange</p></div>';
+}
+
+/* ===== Bag ===== */
+const dh=(t,back)=>'<div class="dh">'+(back?'<button class="x" data-back="1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>':'')+'<h2>'+t+'</h2><button class="x" data-close="1" aria-label="Close">'+xIcon+'</button></div>';
+function priceRows(){const st=sub(),m=mrp(),sh=shipFee(st);
+  return '<div class="row"><span>Total MRP</span><span>'+rs(m)+'</span></div><div class="row save"><span>Discount on MRP</span><span>−'+rs(m-st)+'</span></div>'+
+  '<div class="row"><span>Delivery fee</span><span>'+(sh?rs(sh):'<b style="color:var(--green)">FREE</b>')+'</span></div><div class="row tot"><span>Total amount</span><span>'+rs(st+sh)+'</span></div>'}
+function bag(){const keys=Object.keys(cart);
+  if(!keys.length){$("drawer").innerHTML=dh("Shopping bag")+'<div class="db"><div class="dempty"><div class="big">👜</div><h3>Hey, it feels so light!</h3><p>There is nothing in your bag. Let\'s add some items.</p><button class="btn out" data-close="1" data-scroll="shop">Start shopping</button></div></div>';return}
+  const st=sub(),left=Math.max(0,FREE_SHIP-st);
+  $("drawer").innerHTML=dh("Shopping bag ("+keys.reduce((a,k)=>a+cart[k],0)+")")+'<div class="db">'+
+   '<div class="ship">'+(left?'Add items worth <b>'+rs(left)+'</b> more for FREE delivery':'Yay! You get <b>FREE delivery</b> on this order')+'<div class="bar"><i style="width:'+Math.min(100,st/FREE_SHIP*100)+'%"></i></div></div>'+
+   keys.map(k=>{const [id,size]=k.split("|"),p=find(id);
+    return '<div class="line"><div class="th img">'+imgTag(p)+'</div><div class="n"><b>'+esc(p.b)+'</b><small>'+esc(p.n)+'</small><small>Size: <b style="color:var(--text)">'+esc(size)+'</b></small>'+
+    '<div class="pr"><b>'+rs(p.p*cart[k])+'</b><s>'+rs(p.m*cart[k])+'</s><em>'+off(p)+'% OFF</em></div>'+
+    '<div style="display:flex;gap:14px;align-items:center"><div class="qty"><button data-dec="'+k+'" aria-label="Decrease">−</button><span>'+cart[k]+'</span><button data-inc="'+k+'" aria-label="Increase">+</button></div><button class="rm" data-rm="'+k+'">Remove</button></div></div></div>'}).join("")+
+   '</div><div class="df">'+priceRows()+'<button class="btn block" data-checkout="1">Place order</button></div>';
+}
+function checkout(){
+  $("drawer").innerHTML=dh("Delivery address",true)+'<div class="db"><form class="form" novalidate>'+
+  '<label>Full name<input id="fn" autocomplete="name"></label>'+
+  '<div class="two"><label>Mobile number<input id="fp" inputmode="numeric" maxlength="10" autocomplete="tel"></label><label>Email<input id="fe" type="email" autocomplete="email"></label></div>'+
+  '<label>Address (house no, building, street, area)<textarea id="fa" rows="2" autocomplete="street-address"></textarea></label>'+
+  '<div class="two"><label>City<input id="fc" autocomplete="address-level2"></label><label>Pin code<input id="fz" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label></div>'+
+  '<div class="ml">Payment mode</div><label class="pay" style="text-transform:none;color:var(--text);font-size:13.5px"><input type="radio" checked> Cash on Delivery (Cash/UPI)</label>'+
+  '<div class="err" id="err"></div></form></div><div class="df">'+priceRows()+'<button class="btn block" data-place="1">Confirm order</button></div>';
+}
+function place(){
+  const v=i=>$(i).value.trim(),n=v("fn"),p=v("fp"),e=v("fe"),a=v("fa"),c=v("fc"),z=v("fz");let m="";
+  if(n.length<2)m="Please enter your full name";
+  else if(!/^[6-9]\d{9}$/.test(p))m="Please enter a valid 10-digit mobile number";
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))m="Please enter a valid email";
+  else if(a.length<8)m="Please enter your complete address";
+  else if(c.length<2)m="Please enter your city";
+  else if(!/^[1-9]\d{5}$/.test(z))m="Please enter a valid 6-digit pin code";
+  if(m){$("err").textContent=m;return}
+  const tot=sub()+shipFee(sub()),id="SH"+Math.floor(10000000+Math.random()*90000000),d=new Date();d.setDate(d.getDate()+4);
+  cart={};save();counts();
+  $("drawer").innerHTML=dh("Order confirmed")+'<div class="db"><div class="done"><div class="tick">✓</div><h2>Order placed successfully!</h2>'+
+  '<p>Thank you, <b>'+esc(n.split(" ")[0])+'</b>. Order ID <b>'+id+'</b><br>Amount to pay on delivery: <b>'+rs(tot)+'</b></p>'+
+  '<p>Arriving by <b>'+d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short"})+'</b><br>'+esc(c)+' – '+esc(z)+'</p>'+
+  '<button class="btn" data-close="1">Continue shopping</button></div></div>';
+}
+
+/* ===== Events ===== */
+document.addEventListener("click",ev=>{
+  const nav=ev.target.closest("[data-nav]");if(nav){setCat(nav.dataset.nav);return}
+  const t=ev.target.closest("button,[data-view]");if(!t)return;const d=t.dataset;
+  if(d.wish){ev.stopPropagation();const id=+d.wish,i=wish.indexOf(id);i>-1?(wish.splice(i,1),toast("Removed from wishlist")):(wish.push(id),toast("Added to wishlist ♥"));save();counts();grid();if($("modal").classList.contains("show"))renderModal()}
+  else if(d.view)view(+d.view);
+  else if(d.slide){go(+d.slide);auto()}
+  else if(d.shopcat!==undefined){setCat(d.shopcat);$("shop").scrollIntoView()}
+  else if(d.circle){const c=CAT_CIRCLES[+d.circle];$("q").value=c.q;setCat(c.c);$("shop").scrollIntoView()}
+  else if(d.size){sel.size=d.size;renderModal()}
+  else if(d.addsel){if(!sel.size){$("merr").textContent="Please select a size";return}const k=sel.id+"|"+sel.size;cart[k]=Math.min(10,(cart[k]||0)+1);save();counts();closeAll();toast("Added to bag 👜")}
+  else if(d.inc){cart[d.inc]=Math.min(10,cart[d.inc]+1);save();counts();bag()}
+  else if(d.dec){cart[d.dec]--;if(cart[d.dec]<1)delete cart[d.dec];save();counts();bag()}
+  else if(d.rm){delete cart[d.rm];save();counts();bag();toast("Item removed from bag")}
+  else if(d.checkout)checkout();
+  else if(d.back)bag();
+  else if(d.place)place();
+  else if(d.close){closeAll();if(d.scroll)$(d.scroll).scrollIntoView()}
+  else if(t.id==="cartBtn"){$("modal").classList.remove("show");bag();openL($("drawer"))}
+  else if(t.id==="wishBtn"){onlyWish=true;cats.clear();renderCatFilter();grid();$("shop").scrollIntoView()}
+  else if(t.id==="clearF"){cats.clear();price="0";disc=0;onlyWish=false;$("q").value="";document.querySelector('input[name=price][value="0"]').checked=true;document.querySelector('input[name=disc][value="0"]').checked=true;renderCatFilter();grid()}
+  else if(t.id==="ftoggle")$("filters").classList.toggle("open");
+});
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.fc){t.checked?cats.add(t.dataset.fc):cats.delete(t.dataset.fc);onlyWish=false;grid()}
+  else if(t.name==="price"){price=t.value;grid()}
+  else if(t.name==="disc"){disc=+t.value;grid()}
+});
+$("ov").addEventListener("click",closeAll);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+$("q").addEventListener("input",()=>{onlyWish=false;grid()});
+$("sort").addEventListener("change",grid);
+$("nl").addEventListener("submit",e=>{e.preventDefault();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("nle").value.trim())){toast("Please enter a valid email");return}$("nle").value="";toast("Subscribed! Watch your inbox for offers")});
+$("slider").addEventListener("mouseenter",()=>clearInterval(timer));
+$("slider").addEventListener("mouseleave",auto);
+
+renderSlider();auto();renderCatFilter();grid();counts();
+</script>
+</body>
+</html>
